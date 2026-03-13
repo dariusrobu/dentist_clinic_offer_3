@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programare Online | ClearSmile Dental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">
+            <i data-lucide="sparkles"></i> Clear<span>Smile</span>
+        </a>
+        <nav>
+            <a href="index.html">Acasă</a>
+            <a href="tratamente.html">Tratamente</a>
+            <a href="programare.html">Programări</a>
+            <a href="galerie.html">Galerie</a>
+            <a href="echipa.html">Echipa</a>
+            <a href="recenzii.html">Recenzii</a>
+            <a href="blog.html">Blog</a>
+        </nav>
+        <a href="login.html" class="btn-portal">
+            <i data-lucide="user"></i> Contul meu
+        </a>
+    </header>
+
+    <main style="padding-top: 100px;">
+        <section id="programare">
+            <div class="section-title">
+                <h2>Programare Online</h2>
+                <p>Ești la doar câteva clicuri distanță de zâmbetul tău perfect. Alege data și ora care ți se potrivesc.</p>
+            </div>
+
+            <div class="booking-grid">
+                <div class="calendar-card">
+                    <div class="calendar-header">
+                        <h3>Martie 2026</h3>
+                        <div style="display:flex; gap:10px">
+                            <button style="border:none; background:var(--bg-light); padding:10px; border-radius:10px; cursor:pointer"><i data-lucide="chevron-left" size="18"></i></button>
+                            <button style="border:none; background:var(--bg-light); padding:10px; border-radius:10px; cursor:pointer"><i data-lucide="chevron-right" size="18"></i></button>
+                        </div>
+                    </div>
+                    <div class="calendar-days">
+                        <div class="day-label">LU</div><div class="day-label">MA</div><div class="day-label">MI</div><div class="day-label">JO</div><div class="day-label">VI</div><div class="day-label">SA</div><div class="day-label">DU</div>
+                        <div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day empty"></div><div class="day">1</div><div class="day">2</div>
+                        <div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day active">7</div><div class="day">8</div><div class="day">9</div>
+                        <div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div><div class="day">15</div><div class="day">16</div>
+                    </div>
+                    <div class="time-slots">
+                        <div class="slot">09:00</div>
+                        <div class="slot selected">10:30</div>
+                        <div class="slot">11:00</div>
+                        <div class="slot">14:00</div>
+                        <div class="slot">15:30</div>
+                        <div class="slot">17:00</div>
+                    </div>
+                </div>
+                <div class="booking-form">
+                    <h4>Rezervă Consultația</h4>
+                    <form onsubmit="alert('Programare trimisă cu succes! Te vom contacta în scurt timp.'); return false">
+                        <input type="text" placeholder="Nume Complet" required>
+                        <input type="email" placeholder="Adresă Email" required>
+                        <input type="tel" placeholder="Număr Telefon" required>
+                        <select>
+                            <option>Alege Tipul Tratamentului</option>
+                            <option>Consultație Generală</option>
+                            <option>Implantologie</option>
+                            <option>Ortodonție</option>
+                            <option>Estetică</option>
+                        </select>
+                        <button type="submit" class="btn-primary" style="width:100%; border:none; margin-top:1.5rem">Trimite Cererea</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <section style="background: white;">
+            <div class="section-title">
+                <h2>Informații Utile</h2>
+                <p>Pregătirea ta este importantă pentru noi.</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                <div style="text-align: center; padding: 2rem;">
+                    <i data-lucide="clock" size="32" style="color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h5 style="margin-bottom: 0.5rem; color: var(--navy); font-weight: 800;">Punctualitate</h5>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Te rugăm să ajungi cu 10 minute înainte de ora stabilită.</p>
+                </div>
+                <div style="text-align: center; padding: 2rem;">
+                    <i data-lucide="file-text" size="32" style="color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h5 style="margin-bottom: 0.5rem; color: var(--navy); font-weight: 800;">Documente</h5>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Adu cu tine orice radiografie sau istoric medical relevant.</p>
+                </div>
+                <div style="text-align: center; padding: 2rem;">
+                    <i data-lucide="credit-card" size="32" style="color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h5 style="margin-bottom: 0.5rem; color: var(--navy); font-weight: 800;">Plată</h5>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Acceptăm plata cu cardul, numerar sau rate avantajoase.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color:white; margin-bottom:2rem">
+                    <i data-lucide="sparkles"></i> Clear<span>Smile</span>
+                </a>
+                <p>Excelență medicală la fiecare vizită.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Clinică</h4>
+                <ul>
+                    <li><a href="index.html">Acasă</a></li>
+                    <li><a href="tratamente.html">Servicii</a></li>
+                    <li><a href="echipa.html">Echipa Noastră</a></li>
+                    <li><a href="recenzii.html">Recenzii</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Link-uri Utile</h4>
+                <ul>
+                    <li><a href="galerie.html">Galerie Rezultate</a></li>
+                    <li><a href="programare.html">Programări Online</a></li>
+                    <li><a href="#">Prețuri</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><i data-lucide="map-pin" size="18"></i> Calea Dorobanți 102, București</li>
+                    <li><i data-lucide="phone" size="18"></i> +40 722 999 000</li>
+                    <li><i data-lucide="mail" size="18"></i> premium@clearsmile.ro</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ClearSmile Dental | Design Medical Premium.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

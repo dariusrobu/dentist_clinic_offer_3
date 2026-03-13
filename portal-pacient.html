@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pacient | ClearSmile Dental</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .portal-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+        .sidebar {
+            background: var(--white);
+            border-right: 1px solid var(--silver);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sidebar-link {
+            padding: 1rem;
+            border-radius: 12px;
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .sidebar-link.active, .sidebar-link:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+        .main-content {
+            padding: 3rem;
+            overflow-y: auto;
+        }
+        .welcome-card {
+            background: linear-gradient(135deg, var(--navy), var(--primary));
+            color: white;
+            padding: 3rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-card::after {
+            content: 'Smile';
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 8rem;
+            font-weight: 900;
+            opacity: 0.1;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--silver);
+            margin-bottom: 2rem;
+        }
+        .appointment-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--bg-light);
+        }
+        .date-badge {
+            background: var(--bg-light);
+            padding: 10px;
+            border-radius: 12px;
+            text-align: center;
+            min-width: 60px;
+        }
+        .date-badge .day { display: block; font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+        .date-badge .month { font-size: 0.7rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted); }
+        
+        .badge {
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .status-confirmed { background: #dcfce7; color: #166534; }
+        .status-pending { background: #fef9c3; color: #854d0e; }
+        .status-paid { background: #e0f2fe; color: #0369a1; }
+        
+        .document-item {
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            padding: 1.2rem; 
+            border: 1px solid var(--silver);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+        .document-item:hover {
+            border-color: var(--primary);
+            background: var(--bg-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-layout">
+        <aside class="sidebar">
+            <div class="logo">
+                <i data-lucide="sparkles"></i> Clear<span>Smile</span>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 15px; margin-top: 2rem; margin-bottom: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 16px;">
+                <div style="width: 50px; height: 50px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem;">MI</div>
+                <div>
+                    <h4 style="color: var(--navy); font-size: 1rem; margin-bottom: 0;">Marius Ionescu</h4>
+                    <p style="color: var(--text-muted); font-size: 0.8rem;">Pacient Premium</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link active" onclick="showTab('general', this)"><i data-lucide="home"></i> Panou General</a>
+                <a class="sidebar-link" onclick="showTab('programari', this)"><i data-lucide="calendar"></i> Programările Mele</a>
+                <a class="sidebar-link" onclick="showTab('dosar', this)"><i data-lucide="file-text"></i> Dosar Medical</a>
+                <a class="sidebar-link" onclick="showTab('plati', this)"><i data-lucide="credit-card"></i> Plăți și Facturi</a>
+                <a class="sidebar-link" onclick="showTab('suport', this)"><i data-lucide="message-square"></i> Mesaje Medic</a>
+            </nav>
+            
+            <div style="margin-top: auto;">
+                <a href="login.html" class="sidebar-link" style="color: #ef4444;"><i data-lucide="log-out"></i> Deconectare</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- TAB: PANOU GENERAL -->
+            <div id="tab-general" class="tab-content">
+                <div class="welcome-card">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Bună, Marius!</h2>
+                    <p style="opacity: 0.9; font-size: 1.1rem;">Următoarea ta vizită este programată pentru mâine la ora 10:30.</p>
+                    <a href="programare.html" class="btn-primary" style="background: white; color: var(--navy); display: inline-block; margin-top: 1.5rem;">Modifică Programarea</a>
+                </div>
+
+                <div class="info-grid">
+                    <div class="card" style="margin-bottom: 0;">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--navy);">Programări Recente</h3>
+                        <div class="appointment-item">
+                            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                                <div class="date-badge">
+                                    <span class="day">14</span>
+                                    <span class="month">Mar</span>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 1rem; color: var(--navy);">Consultație Implant</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted);">Dr. Andrei Popescu • Cabinet 1</p>
+                                </div>
+                            </div>
+                            <span class="badge status-confirmed">Confirmat</span>
+                        </div>
+                        <div class="appointment-item">
+                            <div style="display: flex; gap: 1.5rem; align-items: center;">
+                                <div class="date-badge" style="opacity: 0.5;">
+                                    <span class="day">28</span>
+                                    <span class="month">Ian</span>
+                                </div>
+                                <div>
+                                    <h4 style="font-size: 1rem; color: var(--navy);">Igienizare Profesională</h4>
+                                    <p style="font-size: 0.85rem; color: var(--text-muted);">Dr. Elena Ionescu</p>
+                                </div>
+                            </div>
+                            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700;">Finalizat</span>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-bottom: 0;">
+                        <h3 style="margin-bottom: 1.5rem; color: var(--navy);">Documente Noi</h3>
+                        <ul style="list-style: none;">
+                            <li style="display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--bg-light);">
+                                <div style="background: #fee2e2; padding: 10px; border-radius: 10px; color: #dc2626;">
+                                    <i data-lucide="file-text"></i>
+                                </div>
+                                <div>
+                                    <p style="font-weight: 700; font-size: 0.9rem; color: var(--navy);">Plan_Tratament_Implant.pdf</p>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted);">Încărcat acum 2 zile</p>
+                                </div>
+                            </li>
+                            <li style="display: flex; align-items: center; gap: 1rem; padding: 1rem 0;">
+                                <div style="background: #e0f2fe; padding: 10px; border-radius: 10px; color: #0284c7;">
+                                    <i data-lucide="image"></i>
+                                </div>
+                                <div>
+                                    <p style="font-weight: 700; font-size: 0.9rem; color: var(--navy);">Radiografie_Panoramica_1.jpg</p>
+                                    <p style="font-size: 0.75rem; color: var(--text-muted);">Încărcat pe 1 Februarie</p>
+                                </div>
+                            </li>
+                        </ul>
+                        <button class="btn-outline" style="width: 100%; margin-top: 1rem; color: var(--primary); border-color: var(--primary);" onclick="showTab('dosar', document.querySelectorAll('.sidebar-link')[2])">Vezi toate documentele</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: PROGRAMARI -->
+            <div id="tab-programari" class="tab-content" style="display: none;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2 style="color: var(--navy); font-weight: 800; font-size: 2rem;">Istoric Programări</h2>
+                    <a href="programare.html" class="btn-primary">Programează o nouă vizită</a>
+                </div>
+                <div class="card">
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">Aici poți vedea toate vizitele tale trecute și viitoare la clinică.</p>
+                    
+                    <h4 style="color: var(--navy); margin-bottom: 1rem;">Următoarele vizite</h4>
+                    <div class="appointment-item" style="border: 1px solid var(--primary); border-radius: 12px; margin-bottom: 2rem; background: var(--bg-light);">
+                        <div style="display: flex; gap: 1.5rem; align-items: center;">
+                            <div class="date-badge" style="background: white; border: 1px solid var(--primary);">
+                                <span class="day">14</span>
+                                <span class="month">Mar</span>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1.1rem; color: var(--navy);">Consultație Implant (Etapa 1)</h4>
+                                <p style="font-size: 0.9rem; color: var(--text-muted);">Dr. Andrei Popescu • Ora 10:30 • Cabinet 1</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <button class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem; color: #ef4444; border-color: #ef4444;">Anulează</button>
+                        </div>
+                    </div>
+
+                    <h4 style="color: var(--navy); margin-bottom: 1rem;">Vizite anterioare</h4>
+                    <div class="appointment-item">
+                        <div style="display: flex; gap: 1.5rem; align-items: center; opacity: 0.7;">
+                            <div class="date-badge">
+                                <span class="day">28</span>
+                                <span class="month">Ian</span>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1rem; color: var(--navy);">Igienizare Profesională</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-muted);">Dr. Elena Ionescu</p>
+                            </div>
+                        </div>
+                        <button class="btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Vezi Fișa Vizitei</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: DOSAR MEDICAL -->
+            <div id="tab-dosar" class="tab-content" style="display: none;">
+                <h2 style="color: var(--navy); font-weight: 800; font-size: 2rem; margin-bottom: 2rem;">Dosarul Meu Medical</h2>
+                <div class="info-grid">
+                    <div>
+                        <h4 style="color: var(--navy); margin-bottom: 1rem;">Planuri de Tratament</h4>
+                        <div class="document-item">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <i data-lucide="file-text" style="color: #dc2626;"></i>
+                                <div>
+                                    <h5 style="color: var(--navy); font-size: 1rem;">Plan Reabilitare Etapa 1</h5>
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">Dr. Andrei Popescu • 10 Mar 2026</p>
+                                </div>
+                            </div>
+                            <button style="border:none; background:none; cursor:pointer; color:var(--primary);"><i data-lucide="download"></i></button>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--navy); margin-bottom: 1rem;">Radiografii & Imagistică</h4>
+                        <div class="document-item">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <i data-lucide="image" style="color: #0284c7;"></i>
+                                <div>
+                                    <h5 style="color: var(--navy); font-size: 1rem;">OPG Panoramică</h5>
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">Clinica ClearSmile • 01 Feb 2026</p>
+                                </div>
+                            </div>
+                            <button style="border:none; background:none; cursor:pointer; color:var(--primary);"><i data-lucide="eye"></i></button>
+                        </div>
+                        <div class="document-item">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <i data-lucide="image" style="color: #0284c7;"></i>
+                                <div>
+                                    <h5 style="color: var(--navy); font-size: 1rem;">Scanare 3D CBCT</h5>
+                                    <p style="color: var(--text-muted); font-size: 0.8rem;">Laborator Extern • 25 Ian 2026</p>
+                                </div>
+                            </div>
+                            <button style="border:none; background:none; cursor:pointer; color:var(--primary);"><i data-lucide="download"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: PLATI -->
+            <div id="tab-plati" class="tab-content" style="display: none;">
+                <h2 style="color: var(--navy); font-weight: 800; font-size: 2rem; margin-bottom: 2rem;">Plăți și Facturi</h2>
+                <div class="card" style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-light); border: 1px solid var(--primary);">
+                    <div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; font-weight: 700;">Sold Curent</p>
+                        <h3 style="color: var(--navy); font-size: 2.5rem; font-weight: 800;">0 RON</h3>
+                        <p style="color: #166534; font-size: 0.9rem; font-weight: 700;"><i data-lucide="check-circle" size="14"></i> Toate plățile sunt la zi</p>
+                    </div>
+                    <button class="btn-primary">Efectuează o plată online</button>
+                </div>
+
+                <h4 style="color: var(--navy); margin-bottom: 1rem; margin-top: 2rem;">Istoric Tranzacții</h4>
+                <div class="card" style="padding: 0; overflow: hidden;">
+                    <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                        <thead style="background: var(--bg-light);">
+                            <tr>
+                                <th style="padding: 1rem 1.5rem; color: var(--navy);">Data</th>
+                                <th style="padding: 1rem 1.5rem; color: var(--navy);">Serviciu</th>
+                                <th style="padding: 1rem 1.5rem; color: var(--navy);">Suma</th>
+                                <th style="padding: 1rem 1.5rem; color: var(--navy);">Factura</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--silver);">28 Ian 2026</td>
+                                <td style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--silver);">Igienizare Profesională Completa</td>
+                                <td style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--silver); font-weight: 700;">350 RON</td>
+                                <td style="padding: 1rem 1.5rem; border-bottom: 1px solid var(--silver);"><a href="#" style="color: var(--primary); display: flex; align-items: center; gap: 5px; text-decoration: none; font-weight: 600;"><i data-lucide="download" size="16"></i> PDF</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB: SUPORT -->
+            <div id="tab-suport" class="tab-content" style="display: none;">
+                <h2 style="color: var(--navy); font-weight: 800; font-size: 2rem; margin-bottom: 2rem;">Mesaje și Suport</h2>
+                <div class="card" style="display: flex; flex-direction: column; height: 500px; padding: 0;">
+                    <div style="padding: 1.5rem; border-bottom: 1px solid var(--silver); background: var(--bg-light); display: flex; align-items: center; gap: 15px;">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71f1e3c7e5?auto=format&fit=crop&q=80&w=100" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h4 style="color: var(--navy); font-size: 1rem; margin-bottom: 0;">Dr. Andrei Popescu</h4>
+                            <p style="color: #166534; font-size: 0.8rem; font-weight: 700;">Online - Răspunde în câteva ore</p>
+                        </div>
+                    </div>
+                    
+                    <div style="flex: 1; padding: 2rem; overflow-y: auto; background: white; display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div style="align-self: flex-start; max-width: 70%; background: var(--bg-light); padding: 1rem 1.5rem; border-radius: 20px 20px 20px 0;">
+                            <p style="color: var(--text-dark); font-size: 0.95rem;">Bună ziua, Marius. V-am încărcat planul de tratament în dosar. Vă rog să îl citiți înainte de vizita de mâine.</p>
+                            <span style="font-size: 0.7rem; color: var(--text-muted); display: block; margin-top: 5px;">12 Mar, 14:30</span>
+                        </div>
+                        <div style="align-self: flex-end; max-width: 70%; background: var(--primary); color: white; padding: 1rem 1.5rem; border-radius: 20px 20px 0 20px;">
+                            <p style="font-size: 0.95rem;">Mulțumesc, domnule doctor. L-am descărcat și l-am parcurs. Ne vedem mâine la 10:30.</p>
+                            <span style="font-size: 0.7rem; color: rgba(255,255,255,0.7); display: block; margin-top: 5px;">Azi, 09:15</span>
+                        </div>
+                    </div>
+
+                    <div style="padding: 1.5rem; border-top: 1px solid var(--silver); background: var(--white); display: flex; gap: 1rem;">
+                        <input type="text" placeholder="Scrieți un mesaj..." style="flex: 1; padding: 1rem 1.5rem; border-radius: 50px; border: 1px solid var(--silver); background: var(--bg-light);">
+                        <button class="btn-primary" style="border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; padding: 0; border: none; cursor: pointer;"><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function showTab(tabId, element) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            
+            // Show target tab
+            document.getElementById('tab-' + tabId).style.display = 'block';
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
