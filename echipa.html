@@ -16,7 +16,12 @@
         <a href="index.html" class="logo">
             <i data-lucide="sparkles"></i> Clear<span>Smile</span>
         </a>
-        <nav>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="navMenu">
             <a href="index.html">Acasă</a>
             <a href="tratamente.html">Tratamente</a>
             <a href="programare.html">Programări</a>
@@ -24,6 +29,9 @@
             <a href="echipa.html">Echipa</a>
             <a href="recenzii.html">Recenzii</a>
             <a href="blog.html">Blog</a>
+            <a href="login.html" class="btn-portal">
+                <i data-lucide="user"></i> Contul meu
+            </a>
         </nav>
         <a href="login.html" class="btn-portal">
             <i data-lucide="user"></i> Contul meu
@@ -52,7 +60,7 @@
                 </div>
             </div>
 
-            <div style="margin-top: 6rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4rem;">
+            <div class="features-grid" style="margin-top: 6rem; gap: 4rem;">
                 <div style="display: flex; gap: 1.5rem; align-items: center;">
                     <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary);">
                     <div>

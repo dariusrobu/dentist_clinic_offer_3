@@ -196,8 +196,19 @@
 </head>
 <body>
 
+    <div class="mobile-header">
+        <a href="index.html" class="logo">
+            <i data-lucide="sparkles"></i> Clear<span>Smile</span>
+        </a>
+        <button class="menu-toggle" id="sidebarToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
     <div class="admin-layout">
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="logo" style="color: white; margin-bottom: 1rem;">
                 <i data-lucide="sparkles"></i> Clear<span>Smile</span>
             </div>
@@ -452,6 +463,17 @@
     <script>
         lucide.createIcons();
 
+        // Sidebar Toggle for Mobile
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        if (sidebarToggle && sidebar) {
+            sidebarToggle.addEventListener('click', () => {
+                sidebarToggle.classList.toggle('active');
+                sidebar.classList.toggle('active');
+            });
+        }
+
         function showTab(tabId, element) {
             document.querySelectorAll('.tab-content').forEach(tab => {
                 tab.style.display = 'none';
@@ -461,6 +483,12 @@
                 link.classList.remove('active');
             });
             element.classList.add('active');
+            
+            // Close sidebar on mobile after selecting tab
+            if (window.innerWidth <= 1024 && sidebar) {
+                sidebar.classList.remove('active');
+                sidebarToggle.classList.remove('active');
+            }
         }
     </script>
 </body>

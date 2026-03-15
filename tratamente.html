@@ -16,7 +16,12 @@
         <a href="index.html" class="logo">
             <i data-lucide="sparkles"></i> Clear<span>Smile</span>
         </a>
-        <nav>
+        <button class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <nav id="navMenu">
             <a href="index.html">Acasă</a>
             <a href="tratamente.html">Tratamente</a>
             <a href="programare.html">Programări</a>
@@ -24,13 +29,16 @@
             <a href="echipa.html">Echipa</a>
             <a href="recenzii.html">Recenzii</a>
             <a href="blog.html">Blog</a>
+            <a href="login.html" class="btn-portal">
+                <i data-lucide="user"></i> Contul meu
+            </a>
         </nav>
         <a href="login.html" class="btn-portal">
             <i data-lucide="user"></i> Contul meu
         </a>
     </header>
 
-    <main style="padding-top: 100px;">
+    <main>
         <section id="tratamente">
             <div class="section-title">
                 <h2>Explorator Tratamente</h2>
@@ -67,7 +75,7 @@
                 <h2>Lista Completă de Servicii</h2>
                 <p>Oferim o gamă completă de servicii stomatologice, de la prevenție la reabilitări orale complexe.</p>
             </div>
-            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+            <div class="features-grid">
                 <div class="calendar-card" style="padding: 2.5rem; display: flex; gap: 1.5rem;">
                     <i data-lucide="activity" style="color: var(--primary);"></i>
                     <div>
